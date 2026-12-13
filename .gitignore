@@ -1,0 +1,34 @@
+# Build & generated artifacts
+out/
+backup/
+*.o
+*.elf
+*.bin
+*.wav
+*.ppm
+*.png
+
+# Cross-compiler toolchain & downloads
+toolchain/src/
+toolchain/or1kle/
+
+# Music files & user tracks
+*.s3m
+*.S3M
+*.mid
+*.MID
+*.midi
+*.pmml
+*.PMML
+
+# Camera firmware / memory dumps
+*spi_flash*
+*ram_*.bin
+*sram_*.bin
+*boot_rom*.bin
+*sdk_table*.bin
+
+# OS / Editor / Node
+.DS_Store
+node_modules/
+*.swp
