@@ -112,6 +112,10 @@ All resident addresses in [`firmware/ax3295b_d600d_hw.h`](firmware/ax3295b_d600d
 - **Preventing Key-Beep Hijack on Physical Buttons**: The stock button daemon checks `SysCtrl.f_keysound` at `0x0206ee23`. When non-zero, pressing any camera button replaces `HW_DAC_USER_CB_SLOT` (`0x0206bf88`) with the key-beep ISR (`0x020061d0`), which stops IRQ 6 when the beep ends. `cam_synth.c` saves `HW_SYSCTRL_KEYSOUND`, sets it to `0` during playback, and restores it on shutdown.
 - **Non-Blocking DAC Recovery**: `HW_DAC_PLAY_START` (`0x0202979c`) calls `ax32xx_dacSampleRateSet` (`0x020213d8`) and `ax32xx_dacVolumeSet` (`0x020214cc`), which busy-poll `SPR 0x915c` and can deadlock if called while the DAC is already running. After initial startup, `cam_synth.c` feeds silence seamlessly across track switches and performs any emergency stall recovery strictly via non-blocking `ax32xx_dacStop` (`0x02021624`) + `ax32xx_dacStart` (`0x020215a8`).
 
+## Related Project
+
+- [`actioncam-sdboot`](https://github.com/harukaappscreate/actioncam-sdboot) — a sibling project for the same camera that cold-boots from microSD into a launcher and homebrew apps (including a Pyxel MML player) without a PC. Unlike this repository, it **rewrites part of the SPI Flash** (463 bytes) once during setup.
+
 ## Safety Notice
 
 - **Unofficial project.** Not affiliated with or endorsed by Buildwin or any camera vendor/retailer.

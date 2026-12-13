@@ -110,6 +110,10 @@ sudo ./out/pocket_mml_usb --rate 16000 out/my_song.pmml
 - **本体ボタン押下時のキー音割り込み対策**: 純正常駐デーモンは `SysCtrl.f_keysound`（`0x0206ee23`）が非 0 だとボタン押下時に `HW_DAC_USER_CB_SLOT`（`0x0206bf88`）を純正キー音 ISR（`0x020061d0`）で上書きし、ビープ終了時に IRQ 6 を停止してしまいます。本実装では再生中に `HW_SYSCTRL_KEYSOUND = 0` に退避無効化し、終了時に元の値へ復元します。
 - **ビジー待ち回避の非ブロッキング DAC リカバリ**: `HW_DAC_PLAY_START`（`0x0202979c`）内部の `ax32xx_dacSampleRateSet` / `ax32xx_dacVolumeSet` は `SPR 0x915c` のビジーポーリングを行うため、DAC 動作中に再呼び出しするとハングします。本実装では初期化時に 1 回だけ起動し、曲切替時は無音を挟んで連続稼働させ、万一の復帰時のみビジー待ちゼロの `ax32xx_dacStop`（`0x02021624`）＋ `ax32xx_dacStart`（`0x020215a8`）を使用します。
 
+## 関連プロジェクト
+
+- [`actioncam-sdboot`](https://github.com/harukaappscreate/actioncam-sdboot) — 同じカメラ用の兄弟プロジェクトです。PC なしで、電源ボタンだけで microSD のランチャーと自作アプリ（Pyxel MML プレイヤーを含む）を起動します。このリポジトリと違い、最初の準備で **SPI Flash の一部（463 バイト）を書き換えます**。
+
 ## 注意事項・免責
 
 - **非公式プロジェクトです。** Buildwin 社およびカメラ販売元・製造元とは一切関係ありません。
