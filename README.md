@@ -1,13 +1,13 @@
 # actioncam-pyxel-mml — Pocket Pyxel MML for Buildwin AX3295B Action Camera
 
-Turn a **Buildwin AX3295B** generic action camera (`VID:PID 0x0219:0x3280`, firmware `32895B_CAR_V100` / `D600D_25B_V1`) into a live **Pyxel MML chiptune synthesizer & 162×132 color visualizer** playing out of the **camera's own built-in physical speaker**, **100% in volatile SDRAM over USB** with **zero flash writes**, **no disassembly**, **no `libusb`**, and **no microSD card required**.
+Turn a **Buildwin AX3295B** generic action camera (`VID:PID 0x0219:0x3280`, firmware `32895B_CAR_V100` / `D600D_25B_V1`) into a live **Pyxel MML chiptune synthesizer & 162×132 color visualizer** playing out of the **camera's own built-in physical speaker**, **only in volatile SDRAM over USB** (**it never writes the flash**), **no disassembly**, **no `libusb`**, and **no microSD card required**.
 
 [日本語版 README はこちら (README.ja.md)](README.ja.md)
 
 ## Features
 
 - **Real Built-In Camera Speaker Output (`IRQ 6` DAC)**:
-  - Drives the camera's onboard speaker DAC (`SPR 0x9140..0x9160`, IRQ 6) continuously via a lock-free ring buffer (`0x021c0000`) with zero clicks or busy-wait hangs.
+  - Drives the camera's onboard speaker DAC (`SPR 0x9140..0x9160`, IRQ 6) continuously via a lock-free ring buffer (`0x021c0000`) designed to avoid clicks and busy-wait hangs.
   - Optional `--mac-audio` / `[m]` toggle mirrors PCM audio through your Mac's speakers as well.
 - **Zero-Dependency Fixed-Point C99 Synth Engine (`core/`)**:
   - Pure integer / fixed-point Pyxel-compatible MML + S3M/MIDI audio engine (`pyxel_mml.c`) and `162×132` 8-bit visualizer (`ui_162x132.c`) adapted from [`cardputer-pyxel-mml`](https://github.com/harukaappscreate/cardputer-pyxel-mml) and [`toycam-pyxel-mml`](https://github.com/harukaappscreate/toycam-pyxel-mml).
@@ -119,6 +119,7 @@ All resident addresses in [`firmware/ax3295b_d600d_hw.h`](firmware/ax3295b_d600d
 ## Safety Notice
 
 - **Unofficial project.** Not affiliated with or endorsed by Buildwin or any camera vendor/retailer.
+- **Not an official Pyxel project.** Not affiliated with Pyxel (kitao/pyxel) or its author.
 - **No warranty, use at your own risk.** Although no disassembly or flash writes occur, this is not a manufacturer-supported workflow.
 - **Never flashes or erases SPI NOR Flash.** Keep backups, firmware dumps, and third-party music files out of version control (excluded by `.gitignore`).
 

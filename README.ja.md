@@ -1,7 +1,7 @@
 # actioncam-pyxel-mml — Buildwin AX3295B アクションカム用ポケット Pyxel MML シンセ
 
 **Buildwin AX3295B** 搭載ジェネリック・アクションカメラ（`VID:PID 0x0219:0x3280`、ファーム `32895B_CAR_V100` / `D600D_25B_V1`）を、**本体内蔵スピーカーでそのまま鳴る Pyxel MML チップチューン・シンセ＆ 162×132 カラービジュアライザー**にするプロジェクトです。  
-**USB 経由で揮発 SDRAM 上のみで実行（SPI Flash 書込ゼロ・分解不要・`libusb` 不要・microSD カード不要）** で動作します。
+**USB 経由で揮発 SDRAM 上のみで実行（SPI Flash には書き込まない・分解不要・`libusb` 不要・microSD カード不要）** で動作します。
 
 [English README is here (README.md)](README.md)
 
@@ -16,7 +16,7 @@
   - 収録デモ曲は **MIT ライセンスの自作オリジナル 2 曲のみ**（`NEON DRIFT` 4ch / `SKYLINE PULSE` 6ch）。著作権保護されたサードパーティ楽曲は同梱していません。
 - **揮発 SDRAM のみで実行（SPI Flash には書き込まない）**:
   - USB マスストレージのベンダー SCSI コマンド `0xCD`（`0x110` / `0x118`）で未使用 SDRAM（`0x021d8000`）へ直接アップロードして実行します。USB Config Descriptor + SCSI `INQUIRY` + SDK テーブル SHA-256 による厳格な一致ガード付きです。
-  - SPI NOR Flash の消去・書き込みは一切行わないため、電源オフまたは USB 抜去で完全に純正状態へ戻ります。
+  - SPI NOR Flash の消去・書き込みは一切行わないため、電源オフまたは USB 抜去で元の状態に戻ります。
   - 768 KiB の曲バッファ（`0x020e0000..0x021a0000`）を RAM 内に確保するため、**microSD カードなし**で動作します。
 - **macOS ネイティブホスト（`IOKit` + `SDL2`、`host/`）**:
   - `pocket_mml_usb`: 曲転送・再生制御・本体ボタン監視・Mac 側音声出力・`IRQ`/`RST` テレメトリ表示を担当し、カメラ側は `ILI9225G` `162×132` カラー液晶（`RGB565` / `BGR565` / `AYUV` / `STOCK`）を描画します。
@@ -117,6 +117,7 @@ sudo ./out/pocket_mml_usb --rate 16000 out/my_song.pmml
 ## 注意事項・免責
 
 - **非公式プロジェクトです。** Buildwin 社およびカメラ販売元・製造元とは一切関係ありません。
+- **Pyxel の公式のものではありません。** Pyxel（kitao/pyxel）や、その作者とは関係のない個人のプロジェクトです。
 - **無保証（自己責任）です。** 分解やフラッシュ書き換えは行いませんが、メーカー保証外の挙動であるため自己責任でご利用ください。
 - **SPI Flash への書き込み・消去機能は含みません。** ファームウェアダンプ・バックアップ・楽曲ファイルは `.gitignore` により Git 管理から除外されています。
 
